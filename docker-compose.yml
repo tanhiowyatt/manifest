@@ -1,0 +1,18 @@
+services:
+  threat-monitor:
+    build: .
+    container_name: manifest-threat-monitor
+    env_file:
+      - config/.env
+    volumes:
+      - /var/log/suricata/eve.json:/app/data/suricata_eve.json:ro
+      - ./output:/app/output
+    command: [
+      "--watch", "--interval", "10",
+      "-l", "/app/data/suricata_eve.json",
+      "-o", "/app/output",
+      "-f", "both"
+    ]
+    mem_limit: 512m
+    cpus: "1.0"
+    restart: unless-stopped

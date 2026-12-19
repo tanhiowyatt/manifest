@@ -1,0 +1,23 @@
+.env
+*.env
+config/.env
+!config/.env.example
+
+logs/
+cache/
+*.log
+
+output/*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+.DS_Store
+__MACOSX/
+.idea/
+.vscode/

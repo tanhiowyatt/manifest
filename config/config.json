@@ -1,0 +1,70 @@
+{
+  "_comment": "Settings without secrets. API keys and tokens only in config/.env (see config/.env.example). Relative paths are relative to the project root. Command-line parameters take precedence over values from this file.",
+
+  "log_path": "data/sample_logs/suricata_eve.json",
+  "output_dir": "output",
+  "logs_dir": "logs",
+  "cache_dir": "cache",
+  "report_format": "both",
+  "watch_interval": 5,
+  "only_new_logs": false,
+
+  "thresholds": {
+    "_comment": "Detection thresholds: IP is suspicious if at least one is exceeded; vulnerability is dangerous when CVSS >= cvss",
+    "alerts_per_ip": 3,
+    "dns_queries_per_ip": 20,
+    "ports_per_ip": 10,
+    "cvss": 7.0
+  },
+
+  "risk": {
+    "_comment": "risk = 100 * sum(weight * factor); each factor normalized to range 0..1",
+    "weights": {
+      "cvss": 0.35,
+      "virustotal": 0.30,
+      "frequency": 0.20,
+      "ids_severity": 0.15
+    },
+    "vt_detections_for_max": 5,
+    "events_for_max": 20,
+    "levels": {
+      "critical": 70,
+      "high": 45,
+      "medium": 20
+    }
+  },
+
+  "virustotal": {
+    "_comment": "Free VirusTotal API: 4 requests per minute and 500 per day, so min_interval seconds pause between requests, and responses are cached for cache_ttl_hours",
+    "enabled": true,
+    "timeout": 15,
+    "max_retries": 2,
+    "retry_backoff": 2,
+    "rate_limit_wait": 20,
+    "min_interval": 15,
+    "max_lookups": 10,
+    "cache_ttl_hours": 24
+  },
+
+  "vulners": {
+    "_comment": "CVE data from free search/id method; software version vulnerability search (audit/software) consumes Vulners credits",
+    "enabled": true,
+    "timeout": 20,
+    "max_retries": 2,
+    "retry_backoff": 2,
+    "rate_limit_wait": 10,
+    "software_audit": true,
+    "max_vulns_per_software": 10
+  },
+
+  "telegram": {
+    "enabled": true,
+    "timeout": 10,
+    "max_messages": 10,
+    "send_summary": true
+  },
+
+  "response": {
+    "block_duration_hours": 24
+  }
+}

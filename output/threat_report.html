@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANIFEST Threat Monitor — report</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f9f9f9; color: #191919; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 24px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 12px; }
+  .muted { color: #666; font-size: 13px; }
+  .card { background: #fff; border: 1px solid rgba(11,11,11,.1); border-radius: 10px; padding: 16px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e7e7e7; vertical-align: top; }
+  th { color: #666; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #0b0b0b; white-space: nowrap; }
+  td:first-child, code { white-space: nowrap; }
+  .badge::before { content: "● "; }
+  .lvl-critical .badge { background: #dc3c3d; color: #fff; }
+  .lvl-high .badge { background: #f18a59; }
+  .lvl-medium .badge { background: #fbb315; }
+  .lvl-low .badge { background: #0aac23; color: #fff; }
+  .empty { color: #666; text-align: center; }
+  img { max-width: 100%; border: 1px solid rgba(11,11,11,.1); border-radius: 10px; margin-top: 12px; background: #fff; }
+  code { font-size: 12px; }
+</style>
+</head>
+<body><main>
+<h1>MANIFEST Threat Monitor — threat report</h1>
+<p class="muted">Generated 2026-12-19 20:42:00 UTC · events in logs: 10 ·
+threats: 6 (critical: 0, high: 6, medium: 0, low: 0)</p>
+<h2>Data sources</h2>
+<div class="card"><table><tr><th>Source</th><th>Status</th><th>Details</th></tr><tr><td>suricata</td><td>ok</td><td>events: 10, file data/sample_logs/suricata_eve.json</td></tr><tr><td>virustotal</td><td>ok</td><td>checked IPs: 0 (requests: 0, from cache: 0); internal addresses not checked: 3</td></tr><tr><td>vulners</td><td>ok</td><td>CVEs from alerts: 3, with CVSS score: 3; software versions checked: 0</td></tr><tr><td>telegram</td><td>ok</td><td>notifications sent: 0, errors: 0</td></tr></table></div>
+<h2>Threats</h2>
+<div class="card"><table>
+<tr><th>ID</th><th>Level</th><th>Risk</th><th>Type</th><th>Indicator</th><th>Description</th><th>CVSS</th><th>VT</th><th>Events</th><th>Action</th></tr>
+<tr class='lvl-high'><td>T-01</td><td><span class='badge'>high</span></td><td class='num'>52.0</td><td>suspicious IP</td><td><code>10.0.0.15</code></td><td>CVE exploitation attempts: CVE-2021-26084, CVE-2020-1472</td><td class='num'>10.0</td><td class='num'>—</td><td class='num'>2</td><td>threat already handled earlier, risk level did not rise, notification sent to Telegram</td></tr><tr class='lvl-high'><td>T-02</td><td><span class='badge'>high</span></td><td class='num'>52.0</td><td>suspicious IP</td><td><code>10.0.0.30</code></td><td>CVE exploitation attempts: CVE-2020-1472</td><td class='num'>10.0</td><td class='num'>—</td><td class='num'>2</td><td>threat already handled earlier, risk level did not rise, notification sent to Telegram</td></tr><tr class='lvl-high'><td>T-03</td><td><span class='badge'>high</span></td><td class='num'>52.0</td><td>vulnerability</td><td><code>CVE-2020-1472</code></td><td>An elevation of privilege vulnerability exists when an attacker establishes a vulnerable Netlogon secure channel connection to a domain con…</td><td class='num'>10.0</td><td class='num'>—</td><td class='num'>2</td><td>threat already handled earlier, risk level did not rise, notification sent to Telegram</td></tr><tr class='lvl-high'><td>T-04</td><td><span class='badge'>high</span></td><td class='num'>50.3</td><td>vulnerability</td><td><code>CVE-2021-26084</code></td><td>In affected versions of Confluence Server and Data Center, an OGNL injection vulnerability exists that would allow an unauthenticated attac…</td><td class='num'>9.8</td><td class='num'>—</td><td class='num'>1</td><td>threat already handled earlier, risk level did not rise, notification sent to Telegram</td></tr><tr class='lvl-high'><td>T-05</td><td><span class='badge'>high</span></td><td class='num'>48.8</td><td>suspicious IP</td><td><code>10.0.0.5</code></td><td>CVE exploitation attempts: CVE-2021-21974</td><td class='num'>8.8</td><td class='num'>—</td><td class='num'>3</td><td>threat already handled earlier, risk level did not rise, notification sent to Telegram</td></tr><tr class='lvl-high'><td>T-06</td><td><span class='badge'>high</span></td><td class='num'>46.8</td><td>vulnerability</td><td><code>CVE-2021-21974</code></td><td>OpenSLP as used in ESXi (7.0 before ESXi70U1c-17325551, 6.7 before ESXi670-202102401-SG, 6.5 before ESXi650-202102101-SG) has a heap-overfl…</td><td class='num'>8.8</td><td class='num'>—</td><td class='num'>1</td><td>threat already handled earlier, risk level did not rise, notification sent to Telegram</td></tr>
+</table></div>
+<h2>Charts</h2>
+<img src='threats_chart.png' alt='threats_chart.png'><img src='risk_levels.png' alt='risk_levels.png'><img src='source_health.png' alt='source_health.png'><img src='blocklist.png' alt='blocklist.png'><img src='threats_by_type.png' alt='threats_by_type.png'>
+</main></body></html>

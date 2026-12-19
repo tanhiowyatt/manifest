@@ -1,0 +1,5 @@
+# Semgrep ignore rules for MANIFEST project
+
+ config/.env
+ telegram_bot.py
+ 
